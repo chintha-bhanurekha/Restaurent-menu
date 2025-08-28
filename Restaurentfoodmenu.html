@@ -1,85 +1,91 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Restaurant Landing Page</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restaurant Landing Page</title>
 
-  <!-- Font Awesome -->
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
-  />
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <div class="main">
-    <!-- Navbar -->
-    <nav class="navbar">
-      <div class="nav1">
-        <div class="logo">CollegeResto</div>
-        <ul class="links">
-          <li>Home</li>
-          <li>Menu</li>
-          <li>About</li>
-          <li>Location</li>
-          <li>Contact</li>
-        </ul>
-      </div>
-      <div class="icons">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <i class="fa-solid fa-bars"></i>
-      </div>
-    </nav>
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="main">
+      <!-- Navbar -->
+      <nav class="navbar">
+        <div class="nav1">
+          <div class="logo">CollegeResto</div>
+          <ul class="links">
+            <li>Home</li>
+            <li>Menu</li>
+            <li>About</li>
+            <li>Location</li>
+            <li>Contact</li>
+          </ul>
+        </div>
+        <div class="icons">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <i class="fa-solid fa-bars"></i>
+        </div>
+      </nav>
 
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="left">
-        <span class="left1">Are You Hungry?</span>
-        <span class="left2">Don't Wait!</span>
-        <span class="left3">Let's start to order food now</span>
-        <span class="left4">Check out Menu</span>
-      </div>
-      <div class="food" id="mainFood"></div>
-    </section>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="left">
+          <span class="left1">Are You Hungry?</span>
+          <span class="left2">Don't Wait!</span>
+          <span class="left3">Let's start to order food now</span>
+          <span class="left4">Check out Menu</span>
+        </div>
+        <div class="food" id="mainFood"></div>
+      </section>
 
-    <!-- Food Items Section -->
-    <div class="items">
-      <div id="food1"></div>
-      <div id="food2"></div>
-      <div id="food3"></div>
-      <div id="food4"></div>
+      <!-- Food Items Section -->
+      <div class="items">
+        <div id="food1"></div>
+        <div id="food2"></div>
+        <div id="food3"></div>
+        <div id="food4"></div>
+      </div>
     </div>
-  </div>
 
-  <script>
-    const mainFood = document.getElementById("mainFood");
+    <script>
+      const mainFood = document.getElementById("mainFood");
 
-    const foods = [
-      { el: document.getElementById("food1"), img: "images/food1.png" },
-      { el: document.getElementById("food2"), img: "images/plate-2802332_1280.jpg" },
-      { el: document.getElementById("food3"), img: "images/food3.png" },
-      { el: document.getElementById("food4"), img: "images/food4.png" },
-    ];
+      const foods = [
+        { el: document.getElementById("food1"), img: "images/food1.png" },
+        {
+          el: document.getElementById("food2"),
+          img: "images/plate-2802332_1280.jpg",
+        },
+        { el: document.getElementById("food3"), img: "images/food3.png" },
+        { el: document.getElementById("food4"), img: "images/food4.png" },
+      ];
 
-    function changeFoodImage(imgUrl) {
-      mainFood.style.opacity = 0;
-      setTimeout(() => {
-        mainFood.style.backgroundImage = `url("${imgUrl}")`;
-        mainFood.style.opacity = 1;
-      }, 300);
-    }
+      function changeFoodImage(imgUrl) {
+        mainFood.style.opacity = 0;
+        setTimeout(() => {
+          mainFood.style.backgroundImage = `url("${imgUrl}")`;
+          mainFood.style.opacity = 1;
+        }, 300);
+      }
 
-    foods.forEach(item => {
-      // Hover: preview
-      item.el.addEventListener("mouseenter", () => changeFoodImage(item.img));
+      foods.forEach((item) => {
+        // Hover: preview
+        item.el.addEventListener("mouseenter", () => changeFoodImage(item.img));
 
-      // Leave: reset to default
-      item.el.addEventListener("mouseleave", () => changeFoodImage("images/food.png"));
+        // Leave: reset to default
+        item.el.addEventListener("mouseleave", () =>
+          changeFoodImage("images/food.png")
+        );
 
-      // Click: keep selected
-      item.el.addEventListener("click", () => changeFoodImage(item.img));
-    });
-  </script>
-</body>
+        // Click: keep selected
+        item.el.addEventListener("click", () => changeFoodImage(item.img));
+      });
+    </script>
+    <h1>over</h1>
+  </body>
 </html>
