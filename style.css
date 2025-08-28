@@ -1,0 +1,191 @@
+/* Reset + Body */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: url("images/Background2.png") no-repeat center/cover;
+  min-height: 100vh;
+  color: #fff;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 100px;
+  height: 70px;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.logo {
+  color: orange;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.links {
+  display: flex;
+  list-style: none;
+  gap: 40px;
+}
+
+.links li {
+  font-size: 19px;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.links li:hover {
+  color: rgb(222, 126, 0);
+  transform: scale(1.1);
+}
+
+.nav1 {
+  display: flex;
+  align-items: center;
+  gap: 120px;
+}
+
+.icons {
+  display: flex;
+  gap: 35px;
+  font-size: 25px;
+  color: white;
+  cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 150px;
+  flex-wrap: wrap;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.left1 {
+  font-size: 30px;
+  font-style: italic;
+}
+
+.left2 {
+  font-size: 85px;
+  font-weight: 600;
+  color: orange;
+}
+
+.left3 {
+  font-size: 25px;
+  font-style: italic;
+}
+
+.left4 {
+  border: 2px solid white;
+  padding: 10px 25px;
+  border-radius: 30px;
+  width: fit-content;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.left4:hover {
+  background: orange;
+  border-color: orange;
+  color: rgb(19, 19, 19);
+}
+
+/* Big Circular Food Image */
+.food {
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  border: 3px solid rgb(235, 235, 235);
+  background: url("images/food.png") no-repeat center/cover;
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.3s ease-in-out, background-image 0.3s ease-in-out;
+  opacity: 1;
+}
+
+/* Food Items Section */
+.items {
+  display: flex;
+  padding-left: 120px;
+  margin-top: 50px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Small Food Items */
+#food1,
+#food2,
+#food3,
+#food4 {
+  border: 2px solid white;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Hover effect for small food items */
+#food1:hover,
+#food2:hover,
+#food3:hover,
+#food4:hover {
+  transform: scale(1.2);
+  border-color: orange;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Background images for small food items */
+#food1 {
+  background: url("images/food1.png") no-repeat center/cover;
+}
+#food2 {
+  background: url("images/plate-2802332_1280.jpg") no-repeat center/cover;
+}
+#food3 {
+  background: url("images/food3.png") no-repeat center/cover;
+}
+#food4 {
+  background: url("images/food4.png") no-repeat center/cover;
+}
+
+/* Responsive for Mobile */
+@media screen and (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    padding: 50px 30px;
+    gap: 30px;
+  }
+
+  .navbar {
+    padding: 0 20px;
+  }
+
+  .links {
+    gap: 20px;
+  }
+
+  .food {
+    width: 300px;
+    height: 300px;
+  }
+
+  .items {
+    padding-left: 0;
+    justify-content: center;
+    gap: 15px;
+  }
+}

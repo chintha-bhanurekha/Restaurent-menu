@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Calibri, sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        background: linear-gradient(
+          135deg,
+          rgba(95, 0, 54, 0.6),
+          rgba(152, 8, 123, 0.6)
+        );
+      }
+
+      /* ✅ Heading Style */
+      h1 {
+        font-size: 2rem;
+        color: #ffffff;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+      }
+
+      .container {
+        width: 90%;
+        max-width: 350px;
+        background: #ffffff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      }
+
+      .result {
+        background: #ab09a0;
+        color: #eaefee;
+        font-size: 2rem;
+        text-align: right;
+        padding: 25px;
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+      }
+
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        padding: 15px;
+        background: #f7f7f7;
+      }
+
+      .buttons button {
+        height: 70px;
+        font-size: 1.4rem;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        background: #ececec;
+        color: #aa1578;
+        font-weight: bold;
+      }
+
+      .buttons button:hover {
+        background: #f81eff;
+        color: #040404;
+      }
+
+      .op {
+        background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+        color: white;
+      }
+
+      .op:hover {
+        background: linear-gradient(135deg, #9b78d5, #f58dda);
+      }
+
+      /* ✅ Equal button styled same as operator */
+      #equal {
+        grid-column: span 2;
+        border-radius: 12px;
+        //background: linear-gradient(135deg, #00c6ff, #f700ff);
+        //color: white;
+        font-size: 1.6rem;
+        height: 70px;
+        font-weight: bold;
+      }
+
+      
+
+      #dot {
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>CALCULATOR APP</h1>
+
+    <div class="container">
+      <div class="result" id="result">0</div>
+
+      <div class="buttons">
+        <button class="op">C</button>
+        <button class="op">DEL</button>
+        <button class="op">%</button>
+        <button class="op">/</button>
+
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button class="op">*</button>
+
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button class="op">-</button>
+
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button class="op">+</button>
+
+        <button id="dot">.</button>
+        <button>0</button>
+        <button id="equal">=</button>
+      </div>
+    </div>
+
+    <script>
+      const result = document.getElementById("result");
+      const buttons = document.querySelectorAll("button");
+
+      let currentInput = "";
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const value = button.textContent;
+
+          if (value === "C") {
+            currentInput = "";
+            result.textContent = "0";
+          } else if (value === "DEL") {
+            currentInput = currentInput.slice(0, -1);
+            result.textContent = currentInput || "0";
+          } else if (value === "=") {
+            try {
+              const evaluated = Function(
+                '"use strict";return (' + currentInput + ")"
+              )();
+              result.textContent = evaluated;
+              currentInput = evaluated.toString();
+            } catch {
+              result.textContent = "Error";
+              currentInput = "";
+            }
+          } else {
+            currentInput += value;
+            result.textContent = currentInput;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
